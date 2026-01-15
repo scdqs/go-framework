@@ -1,0 +1,184 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /helloworld/{name}:
+        get:
+            tags:
+                - Greeter
+            description: Sends a greeting
+            operationId: Greeter_SayHello
+            parameters:
+                - name: name
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/helloworld.v1.HelloReply'
+    /v1/student:
+        post:
+            tags:
+                - Student
+            operationId: Student_CreateStudent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/helloworld.v1.CreateStudentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/helloworld.v1.CreateStudentReply'
+    /v1/student/{id}:
+        get:
+            tags:
+                - Student
+            operationId: Student_GetStudent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/helloworld.v1.GetStudentReply'
+        put:
+            tags:
+                - Student
+            operationId: Student_UpdateStudent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/helloworld.v1.UpdateStudentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/helloworld.v1.UpdateStudentReply'
+        delete:
+            tags:
+                - Student
+            operationId: Student_DeleteStudent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/helloworld.v1.DeleteStudentReply'
+    /v1/students:
+        get:
+            tags:
+                - Student
+            operationId: Student_ListStudents
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/helloworld.v1.ListStudentsReply'
+components:
+    schemas:
+        helloworld.v1.CreateStudentReply:
+            type: object
+            properties:
+                id:
+                    type: string
+        helloworld.v1.CreateStudentRequest:
+            type: object
+            properties:
+                name:
+                    type: string
+                age:
+                    type: integer
+                    format: int32
+                sex:
+                    type: string
+        helloworld.v1.DeleteStudentReply:
+            type: object
+            properties: {}
+        helloworld.v1.GetStudentReply:
+            type: object
+            properties:
+                student:
+                    $ref: '#/components/schemas/helloworld.v1.StudentInfo'
+        helloworld.v1.HelloReply:
+            type: object
+            properties:
+                message:
+                    type: string
+            description: The response message containing the greetings
+        helloworld.v1.ListStudentsReply:
+            type: object
+            properties:
+                results:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/helloworld.v1.StudentInfo'
+        helloworld.v1.StudentInfo:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                age:
+                    type: integer
+                    format: int32
+                sex:
+                    type: string
+        helloworld.v1.UpdateStudentReply:
+            type: object
+            properties: {}
+        helloworld.v1.UpdateStudentRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                age:
+                    type: integer
+                    format: int32
+                sex:
+                    type: string
+tags:
+    - name: Greeter
+      description: The greeting service definition.
+    - name: Student

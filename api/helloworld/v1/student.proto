@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package helloworld.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "goframework/api/helloworld/v1;v1";
+option java_multiple_files = true;
+option java_package = "dev.kratos.api.helloworld.v1";
+option java_outer_classname = "StudentProtoV1";
+
+service Student {
+  rpc CreateStudent (CreateStudentRequest) returns (CreateStudentReply) {
+    option (google.api.http) = {
+      post: "/v1/student",
+      body: "*"
+    };
+  }
+  rpc UpdateStudent (UpdateStudentRequest) returns (UpdateStudentReply) {
+    option (google.api.http) = {
+      put: "/v1/student/{id}",
+      body: "*"
+    };
+  }
+  rpc ListStudents (ListStudentsRequest) returns (ListStudentsReply) {
+    option (google.api.http) = {
+      get: "/v1/students"
+    };
+  }
+  rpc DeleteStudent (DeleteStudentRequest) returns (DeleteStudentReply) {
+    option (google.api.http) = {
+      delete: "/v1/student/{id}"
+    };
+  }
+  rpc GetStudent (GetStudentRequest) returns (GetStudentReply) {
+    option (google.api.http) = {
+      get: "/v1/student/{id}"
+    };
+  }
+}
+
+message StudentInfo {
+  int64 id = 1;
+  string name = 2;
+  int32 age = 3;
+  string sex = 4;
+}
+
+message CreateStudentRequest {
+  string name = 1;
+  int32 age = 2;
+  string sex = 3;
+}
+message CreateStudentReply {
+  int64 id = 1;
+}
+
+message UpdateStudentRequest {
+  int64 id = 1;
+  string name = 2;
+  int32 age = 3;
+  string sex = 4;
+}
+message UpdateStudentReply {}
+
+message DeleteStudentRequest {
+  int64 id = 1;
+}
+message DeleteStudentReply {}
+
+message GetStudentRequest {
+  int64 id = 1;
+}
+message GetStudentReply {
+  StudentInfo student = 1;
+}
+
+message ListStudentsRequest {}
+message ListStudentsReply {
+  repeated StudentInfo results = 1;
+}

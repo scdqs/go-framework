@@ -1,0 +1,18 @@
+-- 删除旧数据库（如果存在）
+DROP DATABASE IF EXISTS test;
+
+-- 创建数据库
+CREATE DATABASE test DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE test;
+
+-- 创建 students 表
+CREATE TABLE IF NOT EXISTS students (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '学生ID',
+    name VARCHAR(100) NOT NULL CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '学生姓名',
+    age INT NOT NULL COMMENT '学生年龄',
+    sex VARCHAR(10) NOT NULL CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '学生性别',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    INDEX idx_name (name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='学生信息表';
